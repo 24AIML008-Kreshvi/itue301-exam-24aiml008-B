@@ -37,4 +37,4 @@ Keep state in shared services rather than relying on any one API instance.
 - Invalid doctor ID: HTTP 400, 7 ms (request validation, not a Mongoose schema error).
 - Background reminder: 2.013 s elapsed; server logged HTTP 201 in 19.93 ms before reminder completion.
 - MongoDB Compass shows two persisted video appointments with references, UTC dates and timestamps.
-- Cache invalidation, remaining role/status tests and a database-specific validation error still require local verification.
+- Mongoose schema validation: invalid phone 123 returned HTTP 400 with an errors array (102 ms). Doctor availability PATCH returned 200 (15 ms); subsequent GET returned X-Cache: MISS (6 ms). A fresh HIT immediately before PATCH was not captured, so TTL expiry cannot be ruled out independently. Cancellation, combined filter behavior, negative authorization and status transitions remain unverified. API evidence was captured with Thunder Client; the browser offered a 3G preset rather than explicitly named Slow 3G.
