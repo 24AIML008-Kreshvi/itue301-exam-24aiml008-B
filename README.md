@@ -11,9 +11,9 @@ No hypermedia controls (HATEOAS), so not Level 3.
 | Build | Main JS kB | Gzip kB |
 |---|---:|---:|
 | Before lazy loading | 271.90 | 86.23 |
-| After lazy loading | Pending | Pending |
+| After lazy loading | 272.87 | 86.72 |
 
-Baseline Vite 6.4.6, 1.29 seconds. Patient video appointment and populated appointment list verified locally. Other API tests and performance measurements pending.
+Vite 6.4.6: baseline build 1.29 s; lazy build 1.21 s. The separate DoctorPanel chunk is 0.39 kB (0.27 kB gzip). Main bundle increased by 0.97 kB (0.36%); for this small panel the lazy-loading overhead outweighs the removed code. The separate chunk still enables on-demand loading; network verification is pending. Patient video appointment and populated appointment list verified locally. Other API tests and performance measurements pending.
 
 ## Cache response time (ms)
 | Trial | MISS | HIT |
