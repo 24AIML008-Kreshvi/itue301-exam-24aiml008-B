@@ -1,3 +1,12 @@
 import React from 'react';
-import { createRoot } from 'react-dom/client';
-createRoot(document.getElementById('root')).render(<main><h1>MediSlot</h1><p>Clinic appointment booking system</p></main>);
+import {createRoot} from 'react-dom/client';
+import {BrowserRouter, Routes, Route, Navigate} from 'react-router-dom';
+import {AuthProvider} from './context/AuthContext.jsx';
+import NavBar from './components/NavBar.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+import LoginPage from './pages/LoginPage.jsx';
+import BookAppointmentPage from './pages/BookAppointmentPage.jsx';
+import MyAppointmentsPage from './pages/MyAppointmentsPage.jsx';
+import DoctorPanel from './pages/DoctorPanel.jsx';
+import './style.css';
+createRoot(document.getElementById('root')).render(<BrowserRouter><AuthProvider><NavBar/><main className="shell"><Routes><Route path="/" element={<LoginPage/>}/><Route path="/book" element={<ProtectedRoute><BookAppointmentPage/></ProtectedRoute>}/><Route path="/my-appointments" element={<ProtectedRoute><MyAppointmentsPage/></ProtectedRoute>}/><Route path="/doctor" element={<ProtectedRoute role="doctor"><DoctorPanel/></ProtectedRoute>}/><Route path="*" element={<Navigate to="/" replace/>}/></Routes></main></AuthProvider></BrowserRouter>);

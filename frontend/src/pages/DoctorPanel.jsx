@@ -1,0 +1,2 @@
+import React from 'react';
+export default function DoctorPanel(){return <section className="panel"><p className="eyebrow">CLINICAL WORKSPACE</p><h1>Doctor Panel</h1><p>Appointment status updates</p><p>Visit workflow: booked → checked-in → in-consultation → completed.</p></section>;}
