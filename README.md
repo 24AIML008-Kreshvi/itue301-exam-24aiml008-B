@@ -13,4 +13,20 @@ No hypermedia controls (HATEOAS), so not Level 3.
 | Before lazy loading | 271.90 | 86.23 |
 | After lazy loading | Pending | Pending |
 
-Baseline Vite 6.4.6, 1.29 seconds. API and database tests pending; caching and events pending.
+Baseline Vite 6.4.6, 1.29 seconds. Patient video appointment and populated appointment list verified locally. Other API tests and performance measurements pending.
+
+## Cache response time (ms)
+| Trial | MISS | HIT |
+|---|---:|---:|
+| 1 | Pending | Pending |
+| 2 | Pending | Pending |
+| 3 | Pending | Pending |
+| Average | Pending | Pending |
+
+Interpretation pending actual measurements. To measure a fresh MISS, restart the backend or wait 61 seconds, then immediately repeat GET /api/v1/doctors for HIT. No other client should fetch the list during the trial.
+
+## Scaling analysis
+With three stateless API instances, local node-cache contents diverge and invalidation reaches only one instance; use shared Redis with TTL and invalidation.
+An in-process EventEmitter is not durable and work can disappear on restart; use a shared durable queue such as RabbitMQ with retryable idempotent workers.
+A find-then-insert clash check alone races across instances; the implemented partial unique database index enforces one non-cancelled booking per slot, and duplicate-key errors return 409.
+Keep state in shared services rather than relying on any one API instance.

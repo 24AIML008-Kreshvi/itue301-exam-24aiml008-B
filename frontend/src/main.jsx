@@ -7,6 +7,6 @@ import ProtectedRoute from './components/ProtectedRoute.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import BookAppointmentPage from './pages/BookAppointmentPage.jsx';
 import MyAppointmentsPage from './pages/MyAppointmentsPage.jsx';
-import DoctorPanel from './pages/DoctorPanel.jsx';
+const DoctorPanel=React.lazy(()=>import('./pages/DoctorPanel.jsx'));
 import './style.css';
-createRoot(document.getElementById('root')).render(<BrowserRouter><AuthProvider><NavBar/><main className="shell"><Routes><Route path="/" element={<LoginPage/>}/><Route path="/book" element={<ProtectedRoute><BookAppointmentPage/></ProtectedRoute>}/><Route path="/my-appointments" element={<ProtectedRoute><MyAppointmentsPage/></ProtectedRoute>}/><Route path="/doctor" element={<ProtectedRoute role="doctor"><DoctorPanel/></ProtectedRoute>}/><Route path="*" element={<Navigate to="/" replace/>}/></Routes></main></AuthProvider></BrowserRouter>);
+createRoot(document.getElementById('root')).render(<BrowserRouter><AuthProvider><NavBar/><main className="shell"><Routes><Route path="/" element={<LoginPage/>}/><Route path="/book" element={<ProtectedRoute><BookAppointmentPage/></ProtectedRoute>}/><Route path="/my-appointments" element={<ProtectedRoute><MyAppointmentsPage/></ProtectedRoute>}/><Route path="/doctor" element={<ProtectedRoute role="doctor"><React.Suspense fallback={<p>Loading doctor tools…</p>}><DoctorPanel/></React.Suspense></ProtectedRoute>}/><Route path="*" element={<Navigate to="/" replace/>}/></Routes></main></AuthProvider></BrowserRouter>);
