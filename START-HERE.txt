@@ -1,0 +1,1 @@
+Run npm install in the project root. Open two terminals: npm start (backend), npm run dev (frontend). Verify /api/v1/health on port 5000 and open the Vite URL. Database setup follows in a later phase.

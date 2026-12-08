@@ -1,0 +1,14 @@
+{
+  "name": "medislot",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "setup": "npm install",
+    "dev": "npm run dev -w frontend",
+    "start": "npm start -w backend",
+    "build": "npm run build -w frontend"
+  }
+}
